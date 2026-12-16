@@ -453,8 +453,12 @@ $("#aiClear").addEventListener("click", () => { aiResult = null; $("#aiRow").hid
 
 /* ---------- galereya: rasm kelguncha ham chiroyli turadi, kirganda bir marta ochiladi */
 document.querySelectorAll(".gallery img").forEach((img) => img.addEventListener("error", () => { img.style.opacity = 0; }));
-const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .25 });
-document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = i * 0.12 + "s"; ro.observe(el); });
+// clip-path yopiq elementni kuzatib bo'lmaydi (kesishma 0), shuning uchun galereyaning o'zini kuzatamiz
+const ro = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.querySelectorAll(".reveal").forEach((el) => el.classList.add("in")); ro.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = i * 0.12 + "s"; });
+document.querySelectorAll(".gallery").forEach((g) => ro.observe(g));
 
 /* ---------- oldin / keyin (SVG tabassum) */
 function smile(after, id) {
