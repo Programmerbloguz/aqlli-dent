@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shifokor paneli: Aqlli Dent</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0E6B66"/><path d="M12 13c0-3 3-4 5-3l3 1 3-1c2-1 5 0 5 3 0 4-1 6-2 9l-1 7c0 1-2 1-2 0l-1-5c0-1-1-2-2-2s-2 1-2 2l-1 5c0 1-2 1-2 0l-1-7c-1-3-2-5-2-9z" fill="#fff"/><circle cx="29" cy="11" r="3" fill="#DDF26B"/></svg>Aqlli Dent</a>
+    <nav aria-label="Shifokor menyusi">
+      <button aria-current="page" data-view="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Bugungi jadval</button>
+      <button data-view="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Haftalik jadval</button>
+    </nav>
+    <div class="who"><span id="spec">Shifokor</span><b id="who">...</b><button onclick="logout()">Chiqish</button></div>
+  </aside>
+
+  <main class="main">
+    <section data-pane="today">
+      <div class="main-head">
+        <div><h1 id="hello">Bugungi jadval</h1><p class="muted" id="dayLabel"></p></div>
+        <input type="date" id="day" aria-label="Kunni tanlash" style="min-height:42px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff">
+      </div>
+      <div class="doc-grid">
+        <div class="panel"><div class="panel-head"><h2>Navbat</h2><span class="muted" style="font-size:14px" id="count"></span></div><div class="queue" id="queue"></div></div>
+        <div class="panel case" id="case"><div class="empty-state"><h3>Bemorni tanlang</h3><p>Chap tomondagi navbatdan bemorni bosing: shikoyati, AI tahlili va xulosa yozish oynasi shu yerda ochiladi.</p></div></div>
+      </div>
+    </section>
+    <section data-pane="week" hidden>
+      <div class="main-head"><h1>Haftalik jadval</h1></div>
+      <div class="panel"><div class="week-list" id="weekList"></div></div>
+    </section>
+  </main>
+</div>
+
+<script src="/assets/common.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const ST = { yangi: "Tasdiq kutilmoqda", tasdiqlandi: "Tasdiqlangan", bajarildi: "Bajarildi", bekor: "Bekor" };
+let list = [], current = null;
+
+async function load() {
+  const day = $("#day").value || todayISO();
+  const r = await api("/doctor/appointments?day=" + day);
+  list = r.appointments;
+  $("#dayLabel").textContent = prettyDay(day);
+  $("#count").textContent = list.length ? `${list.length} ta bemor` : "";
+  $("#queue").innerHTML = list.length ? list.map((a) => `
+    <button class="q-item" data-id="${a.id}" aria-current="${current === a.id}">
+      <span class="t">${esc(a.time)}</span>
+      <span><b>${esc(a.name)}</b><small>${esc(a.service)}${a.teeth ? ", tishlar " + esc(a.teeth) : ""}</small><small>${ST[a.status]}</small></span>
+      ${a.ai_triage ? `<span class="ai-dot" title="AI tahlili bor">AI</span>` : "<span></span>"}
+    </button>`).join("") : `<div class="empty-state"><h3>Bu kunda qabul yo'q</h3><p>Boshqa kunni tanlang yoki haftalik jadvalni oching.</p></div>`;
+  $("#weekList").innerHTML = r.week.length ? r.week.map((a) => `<div><span><b>${esc(prettyDay(a.day))}</b>, ${esc(a.time)}</span><span>${esc(a.name)}, ${esc(a.service)}</span></div>`).join("")
+    : `<div class="empty-state"><h3>Keyingi 7 kunda qabul yo'q</h3></div>`;
+  if (current && list.find((a) => a.id === current)) openCase(current);
+}
+
+function openCase(id) {
+  current = id;
+  const a = list.find((x) => x.id === id);
+  document.querySelectorAll(".q-item").forEach((b) => b.setAttribute("aria-current", +b.dataset.id === id));
+  $("#case").innerHTML = `
+    <h2>${esc(a.name)}</h2>
+    <div class="meta"><span>${esc(a.time)}</span><span>${esc(a.service)}</span><a href="tel:${esc(a.phone)}">${esc(a.phone)}</a>${a.teeth ? `<span>Tishlar: ${esc(a.teeth)}</span>` : ""}</div>
+    ${a.note ? `<div class="box"><b>Bemor shikoyati</b>${esc(a.note)}</div>` : ""}
+    ${a.ai_triage ? `<div class="box ai-box"><b>AI tahlili (qabul oldidan)</b>${esc(a.ai_triage)}</div>` : ""}
+    <div class="field"><label for="dx">Tashxis</label><textarea id="dx" placeholder="Masalan: 36-tishda chuqur kariyes, pulpa ochilmagan">${esc(a.diagnosis)}</textarea></div>
+    <div class="field"><label for="plan">Davolash rejasi</label><textarea id="plan" placeholder="Masalan: plomba qo'yildi, 6 oydan keyin nazorat">${esc(a.plan)}</textarea></div>
+    <div class="field"><label for="sum">Bemorga xulosa (kabinetida ko'rinadi)</label><textarea id="sum" style="min-height:110px">${esc(a.summary)}</textarea></div>
+    <div class="actions">
+      <button class="btn btn-teal btn-small" id="aiSum">AI bilan tushuntirish yozish</button>
+      <button class="btn btn-ghost btn-small" id="save">Saqlash</button>
+      <button class="btn btn-primary btn-small" id="done">Saqlash va bajarildi</button>
+    </div>`;
+  $("#aiSum").onclick = async () => {
+    const b = $("#aiSum"); b.disabled = true; b.textContent = "AI yozmoqda";
+    try {
+      const r = await api("/doctor/ai/summary", { diagnosis: $("#dx").value, plan: $("#plan").value, service: a.service });
+      $("#sum").value = r.text;
+      toast(r.source === "gemini" ? "Gemini xulosa yozdi" : "Xulosa shablon bo'yicha yozildi");
+    } catch (e) { toast(e.message); }
+    b.disabled = false; b.textContent = "AI bilan tushuntirish yozish";
+  };
+  const save = async (status) => {
+    try {
+      await api(`/doctor/appointments/${a.id}`, { diagnosis: $("#dx").value, plan: $("#plan").value, summary: $("#sum").value, status: status || a.status });
+      toast(status === "bajarildi" ? "Qabul bajarildi, xulosa bemorga yuborildi" : "Saqlandi");
+      await load();
+    } catch (e) { toast(e.message); }
+  };
+  $("#save").onclick = () => save();
+  $("#done").onclick = () => save("bajarildi");
+}
+
+$("#queue").addEventListener("click", (e) => { const b = e.target.closest(".q-item"); if (b) openCase(+b.dataset.id); });
+$("#day").addEventListener("change", () => { current = null; $("#case").innerHTML = `<div class="empty-state"><h3>Bemorni tanlang</h3></div>`; load(); });
+document.querySelector(".side nav").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-view]");
+  if (!b) return;
+  document.querySelectorAll(".side nav button").forEach((x) => (x === b ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")));
+  document.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.view));
+});
+
+(async () => {
+  const { user } = await api("/me");
+  if (!user) return (location.href = "/kirish");
+  if (user.role !== "doctor") return (location.href = user.role === "admin" ? "/admin" : "/kabinet");
+  $("#who").textContent = user.name;
+  $("#hello").textContent = "Xayrli kun, " + user.name.split(" ")[0];
+  $("#day").value = todayISO();
+  await load();
+})().catch((e) => toast(e.message));
+</script>
+</body>
+</html>
