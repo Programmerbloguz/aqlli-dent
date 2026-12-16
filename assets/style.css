@@ -500,3 +500,15 @@ td small { display: block; color: var(--muted); font-size: 13px; }
   .intro > * { opacity: 1; transform: none; }
   .reveal { clip-path: none; }
 }
+
+/* Demo rejim (GitHub Pages): kirish sahifasidagi tayyor akkauntlar */
+.demo-box { background: #F1F8D2; border: 1px solid #C9DE5A; border-radius: var(--r-md, 14px); padding: 16px; margin: 0 0 22px; color: var(--ink); }
+.demo-box > b { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 15px; }
+.demo-box p { margin: 4px 0 12px; font-size: 14px; opacity: .8; }
+.demo-grid { display: grid; gap: 8px; }
+.demo-grid button { display: flex; justify-content: space-between; gap: 10px; align-items: center; text-align: left; background: #fff; border: 1px solid #DCE5E3; border-radius: 10px; padding: 10px 12px; font: inherit; cursor: pointer; color: var(--ink); }
+.demo-grid button:hover, .demo-grid button:focus-visible { border-color: var(--teal); outline: none; }
+.demo-grid span { font-weight: 600; font-size: 14px; }
+.demo-grid small { font-size: 12.5px; opacity: .75; white-space: nowrap; }
+.demo-reset { margin-top: 10px; background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: var(--teal); text-decoration: underline; cursor: pointer; }
+@media (max-width: 420px) { .demo-grid button { flex-direction: column; align-items: flex-start; gap: 2px; } }
