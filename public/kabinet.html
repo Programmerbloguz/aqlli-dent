@@ -8,36 +8,37 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="app">
   <aside class="side">
-    <a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0E6B66"/><path d="M12 13c0-3 3-4 5-3l3 1 3-1c2-1 5 0 5 3 0 4-1 6-2 9l-1 7c0 1-2 1-2 0l-1-5c0-1-1-2-2-2s-2 1-2 2l-1 5c0 1-2 1-2 0l-1-7c-1-3-2-5-2-9z" fill="#fff"/><circle cx="29" cy="11" r="3" fill="#DDF26B"/></svg>Aqlli Dent</a>
+    <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0E6B66"/><path d="M12 13c0-3 3-4 5-3l3 1 3-1c2-1 5 0 5 3 0 4-1 6-2 9l-1 7c0 1-2 1-2 0l-1-5c0-1-1-2-2-2s-2 1-2 2l-1 5c0 1-2 1-2 0l-1-7c-1-3-2-5-2-9z" fill="#fff"/><circle cx="29" cy="11" r="3" fill="#DDF26B"/></svg>Aqlli Dent</a>
     <nav aria-label="Kabinet menyusi">
       <button aria-current="page" data-view="upcoming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Yaqin qabullar</button>
       <button data-view="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Tarix</button>
-      <a href="/#qabul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Yangi qabul</a>
+      <a href="./#qabul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Yangi qabul</a>
     </nav>
     <div class="who"><span>Bemor</span><b id="who">...</b><button onclick="logout()">Chiqish</button></div>
   </aside>
   <main class="main">
     <div class="main-head">
       <div><h1 id="hello">Kabinetim</h1><p class="muted" id="phone"></p></div>
-      <a class="btn btn-primary" href="/#qabul">Yangi qabulga yozilish</a>
+      <a class="btn btn-primary" href="./#qabul">Yangi qabulga yozilish</a>
     </div>
     <section class="panel"><div class="panel-head"><h2 id="viewTitle">Yaqin qabullar</h2></div><div class="appt-cards" id="list"></div></section>
   </main>
 </div>
-<script src="/assets/common.js"></script>
+<script src="assets/demo.js"></script>
+<script src="assets/common.js"></script>
 <script>
 const LABEL = { yangi: "Tasdiq kutilmoqda", tasdiqlandi: "Tasdiqlandi", bajarildi: "Bajarildi", bekor: "Bekor qilingan" };
 let all = [], view = "upcoming";
 
 async function boot() {
   const { user } = await api("/me");
-  if (!user) return (location.href = "/kirish");
-  if (user.role !== "patient") return (location.href = user.role === "admin" ? "/admin" : "/shifokor");
+  if (!user) return (location.href = "kirish.html");
+  if (user.role !== "patient") return (location.href = user.role === "admin" ? "admin.html" : "shifokor.html");
   document.getElementById("who").textContent = user.name;
   document.getElementById("hello").textContent = "Salom, " + user.name.split(" ")[0];
   document.getElementById("phone").textContent = user.phone;
@@ -56,7 +57,7 @@ function render() {
   const box = document.getElementById("list");
   if (!list.length) {
     box.innerHTML = view === "upcoming"
-      ? `<div class="empty-state"><h3>Yaqin qabul yo'q</h3><p>Bepul ko'rikka yoziling: 3D-skan va AI-tahlil 20 daqiqa davom etadi.</p><a class="btn btn-primary" href="/#qabul">Qabulga yozilish</a></div>`
+      ? `<div class="empty-state"><h3>Yaqin qabul yo'q</h3><p>Bepul ko'rikka yoziling: 3D-skan va AI-tahlil 20 daqiqa davom etadi.</p><a class="btn btn-primary" href="./#qabul">Qabulga yozilish</a></div>`
       : `<div class="empty-state"><h3>Tarix hozircha bo'sh</h3><p>Bajarilgan va bekor qilingan qabullar shu yerda ko'rinadi.</p></div>`;
     return;
   }

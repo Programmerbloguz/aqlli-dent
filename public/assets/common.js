@@ -1,5 +1,6 @@
 // Aqlli Dent — barcha sahifalar uchun umumiy yordamchilar
 const api = async (path, body) => {
+  if (window.AQLLI_DEMO) return window.demoApi(path, body); // GitHub Pages: brauzer ichidagi demo server
   const res = await fetch("/api" + path, {
     method: body === undefined ? "GET" : "POST",
     headers: body === undefined ? {} : { "Content-Type": "application/json" },
@@ -134,7 +135,7 @@ async function hydrateNav() {
   try {
     const { user } = await api("/me");
     if (user) {
-      slot.href = { admin: "/admin", doctor: "/shifokor" }[user.role] || "/kabinet";
+      slot.href = { admin: "admin.html", doctor: "shifokor.html" }[user.role] || "kabinet.html";
       slot.textContent = { admin: "Admin panel", doctor: "Shifokor paneli" }[user.role] || "Kabinetim";
     }
     return user;
@@ -145,5 +146,5 @@ async function hydrateNav() {
 
 async function logout() {
   try { await api("/logout", {}); } catch {}
-  location.href = "/";
+  location.href = "./";
 }
