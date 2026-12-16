@@ -1,0 +1,10 @@
+# Parollar va bemor ma'lumotlari: hech qachon yuklanmaydi
+data/
+# Video yig'ishning oraliq fayllari
+video/_tmp/
+video/kadr/
+video/ustqatlam/
+video/ovoz/
+video/ovoz_*/
+__pycache__/
+*.pyc

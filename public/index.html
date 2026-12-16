@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aqlli Dent: raqamli stomatologiya markazi, Toshkent</title>
+<meta name="description" content="3D-skan va AI-rentgen tahlili, og'riqsiz davolash, implant, elaynerlar. Narx davolashdan oldin aniq. Onlayn qabulga yoziling.">
+<meta name="theme-color" content="#08403D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230E6B66'/%3E%3Cpath d='M12 13c0-3 3-4 5-3l3 1 3-1c2-1 5 0 5 3 0 4-1 6-2 9l-1 7c0 1-2 1-2 0l-1-5c0-1-1-2-2-2s-2 1-2 2l-1 5c0 1-2 1-2 0l-1-7c-1-3-2-5-2-9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Aqlli Dent, bosh sahifa">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0E6B66"/><path d="M12 13c0-3 3-4 5-3l3 1 3-1c2-1 5 0 5 3 0 4-1 6-2 9l-1 7c0 1-2 1-2 0l-1-5c0-1-1-2-2-2s-2 1-2 2l-1 5c0 1-2 1-2 0l-1-7c-1-3-2-5-2-9z" fill="#fff"/><circle cx="29" cy="11" r="3" fill="#DDF26B"/></svg>
+      Aqlli Dent
+    </a>
+    <nav class="nav-links" aria-label="Asosiy menyu">
+      <a href="#ai">AI yordamchi</a>
+      <a href="#narxlar">Xizmatlar va narxlar</a>
+      <a href="#natija">Natijalar</a>
+      <a href="#shifokorlar">Shifokorlar</a>
+      <a href="/yoriqnoma">Yo'riqnoma</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+998712000000">+998 71 200 00 00</a>
+      <a class="btn btn-ghost btn-small" href="/kirish" data-auth-slot>Kirish</a>
+      <a class="btn btn-primary btn-small" href="#qabul">Qabulga yozilish</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: sahifaning yagona "katta" elementi: interaktiv tish xaritasi -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <h1>Tishingizni avval ekranda ko'ring</h1>
+        <p class="lead">Aqlli Dent: Toshkentdagi raqamli stomatologiya markazi. 3D-skaner va AI-rentgen 20 daqiqada tishlaringiz holatini ko'rsatadi, narx esa davolashdan oldin yozib beriladi.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#qabul">Bepul ko'rikka yozilish</a>
+          <a class="btn btn-ghost" href="#narxlar">Narxlarni ko'rish</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>20 daqiqa</strong>skan va AI-tahlil</div>
+          <div><strong>0 so'm</strong>birinchi ko'rik</div>
+          <div><strong>10 yil</strong>implantga kafolat</div>
+        </div>
+      </div>
+
+      <div class="scan" id="scan">
+        <div class="scan-head">
+          <b>Sizning tish xaritangiz</b>
+          <span class="scan-state" id="scanState" aria-live="polite"><i></i><span>Skan qilinmoqda</span></span>
+        </div>
+        <div class="arch-box">
+          <svg class="arch" id="arch" viewBox="0 0 520 560" aria-label="Tish xaritasi: bezovta qilayotgan tishlarni tanlang">
+            <defs>
+              <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#DDF26B" stop-opacity="0"/>
+                <stop offset=".85" stop-color="#DDF26B" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#DDF26B"/>
+              </linearGradient>
+            </defs>
+            <text class="arch-center" x="260" y="272"><tspan class="big" x="260" id="selCount">32</tspan><tspan x="260" dy="24" id="selLabel">tish skan qilindi</tspan></text>
+            <g class="scanline" id="scanline"><rect x="0" y="-60" width="520" height="60" fill="url(#beam)"/><rect x="0" y="-2" width="520" height="2" fill="#DDF26B"/></g>
+          </svg>
+        </div>
+        <div class="scan-foot">
+          <p class="tooth-info" id="toothInfo" aria-live="polite"><strong>Qaysi tish bezovta qilyapti?</strong>Uni bosing: qabulda shifokor aynan shu tishdan boshlaydi.</p>
+          <a class="btn btn-small" id="toothBook" href="#qabul" hidden>Qabulga qo'shish</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- AI YORDAMCHI: tish xaritasi + shikoyat matni -> xizmat, shoshilinchlik, shifokor -->
+  <section class="section" id="ai" style="padding-top:0">
+    <div class="wrap ai">
+      <div>
+        <h2>Og'riqni so'z bilan ayting, AI yo'naltiradi</h2>
+        <p class="lead">Qayerda va qachon og'riyotganini yozing. AI yordamchi xaritada tanlagan tishlaringizni ham hisobga olib, qaysi xizmat kerakligini, qanchalik tez kelish kerakligini va qaysi shifokor mosligini aytadi.</p>
+        <ul class="ai-how">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg>Natija qabul formasiga o'zi tushadi, shifokor uni oldindan o'qiydi</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg>Shoshilinch holatda nima qilish kerakligini darhol aytadi</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg>Tashxis qo'ymaydi: yakuniy qarorni shifokor ko'rikda beradi</li>
+        </ul>
+      </div>
+      <div class="ai-card">
+        <label for="aiText" class="sr">Shikoyatingiz</label>
+        <textarea id="aiText" maxlength="600" placeholder="Masalan: chap tomonda pastki tishim sovuq ichganda zirqirab og'riyapti, kechasi ham bezovta qiladi"></textarea>
+        <div class="chips" aria-label="Tayyor misollar">
+          <button type="button" class="chip">Sovuqdan og'riyapti</button>
+          <button type="button" class="chip">Milkim qonaydi</button>
+          <button type="button" class="chip">Yuzim shishdi</button>
+          <button type="button" class="chip">Tishlarim qiyshiq</button>
+          <button type="button" class="chip">Bolamning tishi qoraygan</button>
+        </div>
+        <div class="ai-row">
+          <span class="ai-teeth" id="aiTeeth">Xaritada tish tanlanmagan</span>
+          <button class="btn btn-primary" type="button" id="aiBtn">AI tahlil qilsin</button>
+        </div>
+        <div id="aiOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KLINIKA: Gemini'da yaratilgan rasmlar -->
+  <section class="section" id="klinika" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Klinika ichidan</h2>
+        <p>Har bir kabinetda intraoral skaner, mikroskop va past dozali rentgen bor. Bolalar uchun alohida o'yin xonasi.</p>
+      </div>
+      <div class="gallery">
+        <figure class="reveal"><img src="/assets/img/klinika.jpg" alt="Klinikaning yorug' davolash xonasi" loading="lazy"><figcaption>Davolash xonasi</figcaption></figure>
+        <figure class="reveal"><img src="/assets/img/skaner.jpg" alt="Tishlarni 3D-skan qilayotgan intraoral skaner" loading="lazy"><figcaption>3D intraoral skaner</figcaption></figure>
+        <figure class="reveal"><img src="/assets/img/bolalar.jpg" alt="Bolalar uchun o'yin xonasi" loading="lazy"><figcaption>Bolalar xonasi</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- JARAYON: haqiqiy ketma-ketlik -->
+  <section class="section" id="jarayon">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Birinchi tashrifdan natijagacha</h2>
+        <p>Har bir qadamda nima bo'lishini va qancha turishini oldindan bilasiz. Kutilmagan to'lovlar bo'lmaydi.</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li style="--i:0"><h3>Onlayn yozilish</h3><p>Qulay kun va vaqtni tanlaysiz, administrator 15 daqiqada qo'ng'iroq qiladi.</p><span class="time">1 daqiqa</span></li>
+        <li style="--i:1"><h3>3D-skan va AI-tahlil</h3><p>Intraoral skaner va past dozali rentgen. Sun'iy intellekt kariyes va yallig'lanishni belgilaydi.</p><span class="time">20 daqiqa</span></li>
+        <li style="--i:2"><h3>Reja va aniq narx</h3><p>Shifokor ekranda natijani ko'rsatadi va narxi yozilgan davolash rejasini beradi.</p><span class="time">15 daqiqa</span></li>
+        <li style="--i:3"><h3>Davolash va kuzatuv</h3><p>Og'riqsiz anesteziya bilan davolash. 6 oydan keyin bepul nazorat ko'rigi.</p><span class="time">rejaga ko'ra</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NARXLAR: ro'yxat va kalkulyator -->
+  <section class="section" id="narxlar" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Xizmatlar va narxlar</h2>
+        <p>Kerakli xizmatlarni belgilang, taxminiy narx o'ng tomonda hisoblanadi. Yakuniy narx ko'rikdan keyin rejada yoziladi.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-list" id="priceList" role="group" aria-label="Xizmatlar ro'yxati"></div>
+        <aside class="calc" aria-live="polite">
+          <h3>Taxminiy hisob</h3>
+          <ul class="calc-items" id="calcItems"><li class="empty">Hali xizmat tanlanmadi</li></ul>
+          <div class="calc-total"><span>Jami</span><output id="calcTotal">0 so'm</output></div>
+          <p class="note">Bo'lib to'lash 12 oygacha, foizsiz.</p>
+          <a class="btn btn-primary" href="#qabul" id="calcBook">Shu reja bilan yozilish</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- OLDIN / KEYIN -->
+  <section class="section" id="natija">
+    <div class="wrap ba">
+      <div>
+        <h2>Natijani davolashdan oldin ko'rasiz</h2>
+        <p class="lead" style="margin-top:20px">Vinir yoki elaynerdan oldin tabassumingizning raqamli modeli tayyorlanadi. Shaklini va rangini birga tanlaymiz, siz rozi bo'lgandan keyingina ishni boshlaymiz.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg>Raqamli tabassum dizayni bepul</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg>Vinir va tojlar o'zimizning laboratoriyada, 5 kunda</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg>Elaynerlarda har bosqich 3D-animatsiyada ko'rsatiladi</li>
+        </ul>
+      </div>
+      <div class="ba-frame" id="ba" style="--pos:50%">
+        <svg viewBox="0 0 640 440" aria-hidden="true" id="baBefore"></svg>
+        <svg viewBox="0 0 640 440" aria-hidden="true" id="baAfter" class="ba-after"></svg>
+        <span class="ba-handle"></span>
+        <span class="ba-tag l">Oldin</span><span class="ba-tag r">Keyin</span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" id="baRange" aria-label="Oldin va keyin holatni solishtirish">
+      </div>
+    </div>
+  </section>
+
+  <!-- SHIFOKORLAR -->
+  <section class="section" id="shifokorlar">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Shifokorlarimiz</h2>
+        <p>Har bir shifokor o'z yo'nalishida ishlaydi. Murakkab holatlarni ikki mutaxassis birga ko'radi.</p>
+      </div>
+      <div class="docs" id="docs"></div>
+    </div>
+  </section>
+
+  <!-- SHARHLAR: ishga tushirishdan oldin haqiqiy bemor sharhlari bilan almashtiring -->
+  <section class="section" id="sharhlar" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head"><h2>Bemorlar nima deydi</h2><p>Google Maps va Instagram'dagi sharhlardan.</p></div>
+      <div class="quotes">
+        <figure class="quote" style="margin:0"><blockquote>Implantdan qo'rqardim. Ekranda butun jarayonni ko'rsatishdi, og'riq umuman bo'lmadi.</blockquote><cite>Nodira, 41 yosh, implant</cite></figure>
+        <figure class="quote" style="margin:0"><blockquote>Narxni oldindan yozib berishdi va oxirida bir so'm ham qo'shilmadi.</blockquote><cite>Bekzod, 29 yosh, kanal davolash</cite></figure>
+        <figure class="quote" style="margin:0"><blockquote>O'g'lim endi stomatologga o'zi so'rab boradi. O'yin xonasi zo'r.</blockquote><cite>Gulnora, ona</cite></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVOLLAR -->
+  <section class="section" id="savollar" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head"><h2>Ko'p beriladigan savollar</h2><p>Javob topmasangiz, qo'ng'iroq qiling yoki Telegram'ga yozing.</p></div>
+      <div class="faq">
+        <details><summary>Birinchi ko'rik rostdan bepulmi?</summary><p class="ans">Ha. Ko'rik, 3D-skan va AI-tahlil birinchi tashrifda bepul. Rentgen surati kerak bo'lsa, u ham shu narxga kiradi.</p></details>
+        <details><summary>Davolash og'riydimi?</summary><p class="ans">Kompyuter boshqaradigan anesteziya ishlatamiz: ukol sezilmaydi. Qo'rquvi kuchli bemorlar uchun sedatsiya ham bor.</p></details>
+        <details><summary>Narx keyin oshib ketmaydimi?</summary><p class="ans">Davolash rejasidagi narx yozma ravishda beriladi va o'zgarmaydi. Reja o'zgarsa, avval siz bilan kelishamiz.</p></details>
+        <details><summary>Bo'lib to'lash mumkinmi?</summary><p class="ans">Implant, elayner va vinirlar uchun 12 oygacha foizsiz bo'lib to'lash bor. Pasport kifoya.</p></details>
+        <details><summary>Bolalarni nechchi yoshdan olib kelsa bo'ladi?</summary><p class="ans">Birinchi tish chiqqandan keyin, taxminan 1 yoshdan. Birinchi tashrif tanishuv va o'yin tarzida o'tadi.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- QABUL -->
+  <section class="section" id="qabul" style="padding-top:20px">
+    <div class="wrap book">
+      <div>
+        <h2>Qabulga yozilish</h2>
+        <p class="lead">Vaqtni tanlang. Administrator 15 daqiqa ichida qo'ng'iroq qilib tasdiqlaydi.</p>
+        <div class="book-contacts">
+          <div><b>Manzil</b>Toshkent, Mirzo Ulug'bek tumani, namuna ko'chasi, 1-uy</div>
+          <div><b>Ish vaqti</b>Har kuni 09:00 dan 20:00 gacha</div>
+          <div><b>Telefon</b><a href="tel:+998712000000">+998 71 200 00 00</a></div>
+        </div>
+      </div>
+      <div id="bookBox">
+        <form class="form" id="bookForm" novalidate>
+          <div class="field"><label for="bName">Ismingiz</label><input id="bName" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="bPhone">Telefon</label><input id="bPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required></div>
+          <div class="field"><label for="bService">Xizmat</label><select id="bService" name="service_id" required></select></div>
+          <div class="field"><label for="bDoctor">Shifokor</label><select id="bDoctor" name="doctor_id"><option value="">Birinchi bo'sh shifokor</option></select></div>
+          <div class="field full"><label for="bDay">Kun</label><input id="bDay" name="day" type="date" required></div>
+          <div class="field full"><span id="slotLabel" style="display:block;font-size:14px;margin-bottom:7px;opacity:.85">Vaqt</span><div class="slots" id="slots" role="group" aria-labelledby="slotLabel"><span class="slots-empty">Avval kunni tanlang</span></div></div>
+          <div class="field full" id="aiRow" hidden><span class="teeth-chip"><span id="aiChipText"></span><button type="button" id="aiClear" aria-label="AI tahlilini olib tashlash">×</button></span></div>
+          <div class="field full" id="teethRow" hidden><span class="teeth-chip"><span id="teethText"></span><button type="button" id="teethClear" aria-label="Tanlangan tishlarni olib tashlash">×</button></span></div>
+          <div class="field full"><label for="bNote">Izoh (ixtiyoriy)</label><textarea id="bNote" name="note" placeholder="Masalan: sovuq ichganda chap tomonda og'riq bor"></textarea></div>
+          <p class="form-msg full" id="bookMsg" role="alert"></p>
+          <div class="full"><button class="btn btn-primary" type="submit" id="bookBtn">Qabulga yozilish</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0E6B66"/><path d="M12 13c0-3 3-4 5-3l3 1 3-1c2-1 5 0 5 3 0 4-1 6-2 9l-1 7c0 1-2 1-2 0l-1-5c0-1-1-2-2-2s-2 1-2 2l-1 5c0 1-2 1-2 0l-1-7c-1-3-2-5-2-9z" fill="#fff"/><circle cx="29" cy="11" r="3" fill="#DDF26B"/></svg>Aqlli Dent</a>
+        <p style="margin-top:14px;max-width:22em">Raqamli stomatologiya markazi. Litsenziya raqamini shu yerga yozing.</p>
+      </div>
+      <div><h4>Xizmatlar</h4><ul><li><a href="#narxlar">Implant</a></li><li><a href="#narxlar">Elaynerlar</a></li><li><a href="#narxlar">Vinirlar</a></li><li><a href="#narxlar">Bolalar</a></li></ul></div>
+      <div><h4>Bemorlarga</h4><ul><li><a href="/kirish">Shaxsiy kabinet</a></li><li><a href="#qabul">Qabulga yozilish</a></li><li><a href="#savollar">Savollar</a></li><li><a href="/yoriqnoma">Video yo'riqnoma</a></li></ul></div>
+      <div><h4>Aloqa</h4><ul><li><a href="tel:+998712000000">+998 71 200 00 00</a></li><li><a href="#">Telegram</a></li><li><a href="#">Instagram</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Aqlli Dent</span><span>Saytdagi ma'lumot shifokor ko'rigini almashtirmaydi.</span></div>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn call" href="tel:+998712000000" aria-label="Qo'ng'iroq qilish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
+  <a class="btn btn-primary" href="#qabul" style="background:var(--scan);color:var(--ink)">Qabulga yozilish</a>
+</div>
+
+<script src="/assets/common.js"></script>
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s) => document.querySelector(s);
+
+/* ---------- navigatsiya va mobil tugma */
+const nav = $("#nav"), mcta = $("#mobileCta");
+addEventListener("scroll", () => {
+  nav.classList.toggle("scrolled", scrollY > 10);
+  const q = $("#qabul").getBoundingClientRect();
+  mcta.classList.toggle("show", scrollY > 600 && (q.top > innerHeight || q.bottom < 0));
+}, { passive: true });
+hydrateNav().then((u) => {
+  if (u) { $("#bName").value = u.name; $("#bPhone").value = u.phone; phoneMask($("#bPhone")); }
+});
+
+/* ---------- tish xaritasi */
+const arch = $("#arch");
+const teeth = buildArch(arch);
+const selected = new Set();
+const info = $("#toothInfo"), bookT = $("#toothBook");
+const defaultInfo = info.innerHTML;
+
+function describe(g) {
+  const code = +g.dataset.code;
+  return `<strong>Tish ${code}</strong>${SIDE[Math.floor(code / 10)]} ${TOOTH_NAMES[code % 10]}`;
+}
+function renderSel() {
+  const list = [...selected].sort((a, b) => a - b);
+  $("#selCount").textContent = list.length || 32;
+  $("#selLabel").textContent = list.length ? (list.length === 1 ? "tish tanlandi" : "ta tish tanlandi") : "tish skan qilindi";
+  bookT.hidden = !list.length;
+  const row = $("#teethRow");
+  row.hidden = !list.length;
+  $("#teethText").textContent = "Tishlar: " + list.join(", ");
+  $("#aiTeeth").textContent = list.length ? "Xaritadagi tishlar: " + list.join(", ") : "Xaritada tish tanlanmagan";
+}
+teeth.forEach((g) => {
+  const toggle = () => {
+    const c = +g.dataset.code;
+    selected.has(c) ? selected.delete(c) : selected.add(c);
+    g.classList.toggle("sel", selected.has(c));
+    g.setAttribute("aria-pressed", selected.has(c));
+    info.innerHTML = describe(g) + (selected.has(c) ? ". Tanlandi" : "");
+    renderSel();
+  };
+  g.addEventListener("click", toggle);
+  g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  g.addEventListener("mouseenter", () => { info.innerHTML = describe(g); });
+  g.addEventListener("focus", () => { info.innerHTML = describe(g); });
+});
+arch.addEventListener("mouseleave", () => { if (!selected.size) info.innerHTML = defaultInfo; });
+$("#teethClear").addEventListener("click", () => {
+  selected.clear();
+  teeth.forEach((g) => { g.classList.remove("sel"); g.setAttribute("aria-pressed", "false"); });
+  info.innerHTML = defaultInfo;
+  renderSel();
+});
+
+// Yagona orkestrlangan animatsiya: skan nuri yuqoridan pastga o'tadi va tishlarni "yoqadi"
+const state = $("#scanState span");
+function finishScan() { teeth.forEach((g) => g.classList.add("lit")); state.textContent = "32 tish tayyor"; }
+if (reduce) finishScan();
+else {
+  const line = $("#scanline"), dur = 2400, H = 600;
+  line.style.setProperty("--sweep", H + "px");
+  setTimeout(() => {
+    line.classList.add("run");
+    teeth.forEach((g) => setTimeout(() => g.classList.add("lit"), (+g.dataset.y / H) * dur));
+    setTimeout(finishScan, dur);
+  }, 500);
+}
+
+/* ---------- jarayon chizig'i */
+new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); o.disconnect(); } }), { threshold: .4 }).observe($("#steps"));
+
+/* ---------- xizmatlar va kalkulyator */
+const FALLBACK = [
+  { id: 1, name: "Ko'rik va 3D-skan", info: "Raqamli skaner, AI-rentgen tahlili va davolash rejasi. Birinchi tashrif bepul.", minutes: 40, price: 0 },
+  { id: 2, name: "Professional gigiyena", info: "Ultratovush va Air Flow bilan tozalash.", minutes: 60, price: 350000 },
+  { id: 5, name: "Implant o'rnatish", info: "Kompyuter shabloni bo'yicha implant, 10 yillik kafolat.", minutes: 90, price: 4500000 },
+];
+let services = [];
+const picked = new Set();
+async function loadServices() {
+  try { services = (await api("/services")).services; } catch { services = FALLBACK; }
+  $("#priceList").innerHTML = services.map((s) => `
+    <label class="price-row">
+      <input type="checkbox" value="${s.id}">
+      <div><h3>${esc(s.name)}</h3><p>${esc(s.info)}</p><span class="dur">${s.minutes} daqiqa</span></div>
+      <div class="price">${s.price ? "dan " : ""}${som(s.price)}</div>
+    </label>`).join("");
+  $("#bService").innerHTML = services.map((s) => `<option value="${s.id}">${esc(s.name)}${s.price ? ", " + som(s.price) + " dan" : ", bepul"}</option>`).join("");
+  $("#priceList").addEventListener("change", (e) => {
+    const id = +e.target.value;
+    e.target.checked ? picked.add(id) : picked.delete(id);
+    renderCalc();
+  });
+}
+function renderCalc() {
+  const list = services.filter((s) => picked.has(s.id));
+  $("#calcItems").innerHTML = list.length
+    ? list.map((s) => `<li><span>${esc(s.name)}</span><span>${som(s.price)}</span></li>`).join("")
+    : `<li class="empty">Hali xizmat tanlanmadi</li>`;
+  const out = $("#calcTotal");
+  out.textContent = som(list.reduce((a, s) => a + s.price, 0)).replace("Bepul", "0 so'm");
+  out.classList.remove("bump"); void out.offsetWidth; out.classList.add("bump");
+}
+$("#calcBook").addEventListener("click", () => {
+  const list = services.filter((s) => picked.has(s.id));
+  if (!list.length) return;
+  const paid = list.find((s) => s.price) || list[0];
+  $("#bService").value = paid.id;
+  $("#bNote").value = "Tanlangan xizmatlar: " + list.map((s) => s.name).join(", ");
+});
+loadServices();
+
+/* ---------- shifokorlar */
+let doctors = [];
+const initials = (n) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
+const PH_COLORS = ["#0E6B66", "#08403D", "#33494C", "#5E8C7F"];
+function docPhoto(d, i, cls = "") {
+  const mono = `<span class="mono ${cls}" style="background:${PH_COLORS[i % 4]}">${esc(initials(d.name))}</span>`;
+  return d.photo ? `<img class="${cls}" src="/assets/img/doc-${esc(d.photo)}.jpg" alt="${esc(d.name)}" loading="lazy" onerror="this.outerHTML=this.dataset.f" data-f='${mono.replace(/'/g, "&#39;")}'>` : mono;
+}
+async function loadDoctors() {
+  try { doctors = (await api("/doctors")).doctors; } catch { doctors = []; }
+  $("#docs").innerHTML = doctors.map((d, i) => `
+    <article class="doc">
+      <div class="ph" style="background:${PH_COLORS[i % 4]}"><span>${esc(initials(d.name))}</span>${d.photo ? `<img src="/assets/img/doc-${esc(d.photo)}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+      <h3>${esc(d.name)}</h3><p>${esc(d.specialty_name)}. ${esc(d.bio)}</p>
+      <a class="tag" href="#qabul" data-doc="${d.id}">Shu shifokorga yozilish</a>
+    </article>`).join("");
+  $("#bDoctor").innerHTML = `<option value="">Birinchi bo'sh shifokor</option>` + doctors.map((d) => `<option value="${d.id}">${esc(d.name)}, ${esc(d.specialty_name.toLowerCase())}</option>`).join("");
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-doc]");
+  if (a) { $("#bDoctor").value = a.dataset.doc; loadSlots(); }
+});
+loadDoctors();
+
+/* ---------- AI yordamchi */
+let aiResult = null;
+const URG = { shoshilinch: ["urg-shoshilinch", "Shoshilinch: bugun yoki ertaga"], "tez orada": ["urg-tez", "Tez orada: shu hafta"], rejali: ["urg-rejali", "Rejali: qulay kunga"] };
+document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { $("#aiText").value = c.textContent; $("#aiText").focus(); }));
+$("#aiBtn").addEventListener("click", async () => {
+  const text = $("#aiText").value.trim(), out = $("#aiOut"), btn = $("#aiBtn");
+  if (text.length < 3) { out.innerHTML = `<p class="form-msg err">Nima bezovta qilayotganini bir-ikki gap bilan yozing</p>`; return; }
+  btn.disabled = true;
+  out.innerHTML = `<span class="thinking" aria-label="AI tahlil qilmoqda"><i></i><i></i><i></i></span>`;
+  try {
+    const r = await api("/ai/triage", { text, teeth: [...selected].sort((a, b) => a - b).join(", ") });
+    aiResult = { ...r, text };
+    const u = URG[r.urgency] || URG.rejali;
+    const di = r.doctor ? doctors.findIndex((d) => d.id === r.doctor.id) : -1;
+    out.innerHTML = `<div class="ai-result">
+      <div class="top"><div><span class="muted" style="font-size:13px">Tavsiya etilgan xizmat</span><h3>${esc(r.service)}</h3></div><span class="urg ${u[0]}"><i></i>${u[1]}</span></div>
+      <p>${esc(r.summary)}</p>
+      <ul>${r.advice.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+      ${r.doctor ? `<div class="ai-doc">${docPhoto(r.doctor, Math.max(di, 0))}<div><b>${esc(r.doctor.name)}</b>${esc(r.doctor.specialty_name)}</div></div>` : ""}
+      <div class="ai-row"><span class="fine">${r.source === "gemini" ? "Gemini AI tahlili." : "Klinikaning AI qoidalari bo'yicha tahlil."} Bu tashxis emas.</span><a class="btn btn-teal btn-small" href="#qabul" id="aiBook">Shu bilan yozilish</a></div>
+    </div>`;
+    $("#aiBook").addEventListener("click", applyAi);
+  } catch (e) {
+    out.innerHTML = `<p class="form-msg err">${esc(e.message)}</p>`;
+  }
+  btn.disabled = false;
+});
+function applyAi() {
+  if (!aiResult) return;
+  $("#bService").value = aiResult.service_id;
+  $("#bDoctor").value = aiResult.doctor ? aiResult.doctor.id : "";
+  if (!$("#bNote").value) $("#bNote").value = aiResult.text;
+  $("#aiRow").hidden = false;
+  $("#aiChipText").textContent = "AI: " + aiResult.service + ", " + aiResult.urgency;
+  loadSlots();
+}
+$("#aiClear").addEventListener("click", () => { aiResult = null; $("#aiRow").hidden = true; });
+
+/* ---------- galereya: rasm kelguncha ham chiroyli turadi, kirganda bir marta ochiladi */
+document.querySelectorAll(".gallery img").forEach((img) => img.addEventListener("error", () => { img.style.opacity = 0; }));
+const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .25 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = i * 0.12 + "s"; ro.observe(el); });
+
+/* ---------- oldin / keyin (SVG tabassum) */
+function smile(after, id) {
+  const up = [34, 40, 46, 56, 56, 46, 40, 34], lo = [28, 32, 36, 40, 40, 36, 32, 28];
+  const gap = after ? 3 : 6;
+  const fill = after ? "#F7F8F3" : "#E2CB93";
+  const row = (ws, top, isUp) => {
+    let x = 320 - (ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1)) / 2, out = "";
+    ws.forEach((w, i) => {
+      const cxp = x + w / 2, dx = cxp - 320;
+      let rot = 0, dy = 0;
+      if (!after && i === 4) rot = 7;
+      if (!after && i === 2) dy = 7;
+      if (!after && i === 5) rot = -5;
+      if (isUp) {
+        const bottom = 262 - (dx * dx) / 900 + dy;
+        out += `<rect x="${x}" y="120" width="${w}" height="${bottom - 120}" rx="${w / 3.2}" fill="${fill}" transform="rotate(${rot} ${cxp} ${bottom})"/>`;
+        if (after) out += `<rect x="${x + w * .2}" y="${bottom - 60}" width="${w * .18}" height="34" rx="4" fill="#fff" opacity=".9"/>`;
+        if (!after && i % 3 === 1) out += `<ellipse cx="${cxp}" cy="${bottom - 18}" rx="${w / 5}" ry="5" fill="#B08A4A" opacity=".5"/>`;
+      } else {
+        const t = top + (dx * dx) / 1100;
+        out += `<rect x="${x}" y="${t}" width="${w}" height="${380 - t}" rx="${w / 3.4}" fill="${after ? "#EFF0EA" : "#D6BE86"}"/>`;
+      }
+      x += w + gap;
+    });
+    return out;
+  };
+  return `
+    <defs><clipPath id="m${id}"><path d="M118 222 Q320 112 522 222 Q320 352 118 222Z"/></clipPath></defs>
+    <rect width="640" height="440" fill="${after ? "#EBCFC4" : "#E6C6BA"}"/>
+    <path d="M86 222 Q320 58 554 222 Q320 410 86 222Z" fill="#B4545C"/>
+    <path d="M118 222 Q320 112 522 222 Q320 352 118 222Z" fill="#3A1519"/>
+    <g clip-path="url(#m${id})">
+      <path d="M118 160 Q320 120 522 160 L522 182 Q320 150 118 182Z" fill="#D9838B"/>
+      ${row(lo, 272, false)}${row(up, 0, true)}
+    </g>
+    <path d="M86 222 Q320 150 554 222" fill="none" stroke="#9A434B" stroke-width="3" opacity=".5"/>`;
+}
+$("#baBefore").innerHTML = smile(false, "b");
+$("#baAfter").innerHTML = smile(true, "a");
+$("#baRange").addEventListener("input", (e) => $("#ba").style.setProperty("--pos", e.target.value + "%"));
+
+/* ---------- qabul formasi */
+const dayIn = $("#bDay"), slotsBox = $("#slots"), msg = $("#bookMsg");
+let chosen = null;
+dayIn.min = todayISO();
+const max = new Date(); max.setDate(max.getDate() + 60);
+dayIn.max = max.toISOString().slice(0, 10);
+phoneMask($("#bPhone"));
+
+async function loadSlots() {
+  chosen = null;
+  if (!dayIn.value) return;
+  slotsBox.innerHTML = `<span class="slots-empty">Bo'sh vaqtlar yuklanmoqda</span>`;
+  try {
+    const p = new URLSearchParams({ day: dayIn.value, service_id: $("#bService").value || "", doctor_id: $("#bDoctor").value || "" });
+    const { slots, taken } = await api("/slots?" + p);
+    const now = new Date(), isToday = dayIn.value === todayISO();
+    const hm = now.toTimeString().slice(0, 5);
+    slotsBox.innerHTML = slots.map((t) => {
+      const off = taken.includes(t) || (isToday && t <= hm);
+      return `<button type="button" class="slot" aria-pressed="false" ${off ? "disabled" : ""}>${t}</button>`;
+    }).join("");
+    if (!slotsBox.querySelector(".slot:not(:disabled)")) slotsBox.innerHTML = `<span class="slots-empty">Bu kunda bo'sh vaqt qolmadi. Boshqa kunni tanlang.</span>`;
+  } catch (e) {
+    slotsBox.innerHTML = `<span class="slots-empty">${esc(e.message)}</span>`;
+  }
+}
+dayIn.addEventListener("change", loadSlots);
+$("#bService").addEventListener("change", loadSlots);
+$("#bDoctor").addEventListener("change", loadSlots);
+slotsBox.addEventListener("click", (e) => {
+  const b = e.target.closest(".slot");
+  if (!b || b.disabled) return;
+  slotsBox.querySelectorAll(".slot").forEach((x) => x.setAttribute("aria-pressed", "false"));
+  b.setAttribute("aria-pressed", "true");
+  chosen = b.textContent;
+});
+
+$("#bookForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg.className = "form-msg full";
+  const f = e.target;
+  const need = !f.name.value.trim() ? "Ismingizni yozing" : f.phone.value.replace(/\D/g, "").length < 12 ? "Telefon raqamni to'liq yozing" : !dayIn.value ? "Kunni tanlang" : !chosen ? "Vaqtni tanlang" : "";
+  if (need) { msg.textContent = need; msg.classList.add("err"); return; }
+  const btn = $("#bookBtn");
+  btn.disabled = true; btn.textContent = "Yozilmoqda";
+  try {
+    const { appointment: a } = await api("/appointments", {
+      name: f.name.value, phone: f.phone.value, service_id: +f.service_id.value, doctor_id: +f.doctor_id.value || null,
+      ai_triage: aiResult ? `${aiResult.service} (${aiResult.urgency}): ${aiResult.summary}` : "",
+      day: dayIn.value, time: chosen, note: f.note.value, teeth: [...selected].sort((x, y) => x - y).join(", "),
+    });
+    const me = await api("/me").catch(() => ({}));
+    $("#bookBox").innerHTML = `
+      <div class="done">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#DDF26B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="36"/><path class="check" d="M24 41l11 11 21-23"/></svg>
+        <h3>Qabulga yozildingiz</h3>
+        <p>${esc(prettyDay(a.day))}, soat ${esc(a.time)}. ${esc(a.service)}${a.doctor ? ", shifokor " + esc(a.doctor) : ""}.<br>Administrator 15 daqiqa ichida qo'ng'iroq qilib tasdiqlaydi.</p>
+        ${me.user ? `<a class="btn btn-light" href="/kabinet">Kabinetda ko'rish</a>` : `<a class="btn btn-light" href="/kirish?tab=register">Qabullarni kuzatish uchun kabinet ochish</a>`}
+      </div>`;
+  } catch (err) {
+    msg.textContent = err.message; msg.classList.add("err");
+    if (err.status === 409) loadSlots();
+    btn.disabled = false; btn.textContent = "Qabulga yozilish";
+  }
+});
+</script>
+</body>
+</html>

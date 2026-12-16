@@ -1,0 +1,30 @@
+{
+  "bemor": [
+    "Assalomu alaykum! Bu videoda Aqlli Dent saytidan qanday foydalanishni ko'rsataman.",
+    "Bosh sahifadagi tish xaritasida og'riyotgan tishingizni bosing.",
+    "Keyin AI yordamchiga nima bezovta qilayotganini o'z so'zingiz bilan yozing.",
+    "AI qaysi xizmat kerakligini va qanchalik tez kelish kerakligini aytadi.",
+    "Narxlar bo'limida xizmatlarni belgilang, taxminiy narx darhol hisoblanadi.",
+    "Qabul formasida kun va bo'sh vaqtni tanlab, qabulga yoziling.",
+    "Kabinet ochsangiz, qabullaringiz va shifokor xulosasi bir joyda turadi.",
+    "Savolingiz bo'lsa, qo'ng'iroq qiling. Sog' bo'ling!"
+  ],
+  "admin": [
+    "Bu video administratorlar uchun. Admin panelga telefon raqam va parol bilan kirasiz.",
+    "Umumiy holat sahifasida bugungi qabullar, yangi so'rovlar va oylik tushum ko'rinadi.",
+    "Shu yerda keyingi yetti kun grafigi va har bir shifokorning bandligi bor.",
+    "Qabullar bo'limida yangi so'rovni tasdiqlang yoki boshqa shifokorga o'tkazing.",
+    "Bemorlar bo'limida ro'yxatdan o'tgan bemorlarni qidirish mumkin.",
+    "Shifokorlar bo'limida yangi shifokor uchun akkaunt ochasiz.",
+    "Xizmat narxini o'zgartirib saqlasangiz, saytda darhol yangilanadi."
+  ],
+  "shifokor": [
+    "Bu video shifokorlar uchun. Shifokor paneliga o'z raqamingiz va parolingiz bilan kiring.",
+    "Bugungi jadvalda har bir bemor, vaqt va tanlangan tishlar ko'rinadi.",
+    "Bemorni oching. Uning shikoyati va AI tahlili tepada turadi.",
+    "Ko'rikdan keyin tashxis va davolash rejasini yozing.",
+    "AI bilan tushuntirish tugmasi xulosani bemor tushunadigan oddiy tilga o'giradi.",
+    "Saqlash tugmasini bosing. Xulosa bemorning kabinetiga darhol boradi.",
+    "Haftalik jadvalda keyingi kunlardagi qabullarni ko'rasiz."
+  ]
+}
