@@ -7,6 +7,12 @@
 - 3 ta video: `public/assets/video/{bemor,admin,shifokor}.mp4` (53-56 s, ~2 MB).
 - GitHub: https://github.com/Programmerbloguz/aqlli-dent (public, `data/` yuklanmagan), zip: `aqlli-dent.zip`.
 
+## Doimiy havola (GitHub Pages, demo rejim)
+- https://programmerbloguz.github.io/aqlli-dent/  (gh-pages branchi = public/ papkasi)
+- Demo akkauntlar: admin +998900000000 / admin2026, shifokor +998900000011 / shifokor2026, bemor +998901234567 / bemor2026.
+- public/ o'zgarsa, saytni yangilash:
+      git subtree split --prefix public -b gh-pages && git push origin gh-pages --force
+
 ## Ishga tushirishdan oldin
 - Shifokor ismlari, rasmlari, sharhlar, telefon va manzil: haqiqiy ma'lumot bilan almashtiring.
 - Gemini AI uchun bepul kalitni `data/ai_kalit.txt` ga yozing (README'da).
